@@ -72,26 +72,24 @@
     }
   }
 
-  /* Cửa rèm vải đỏ cưới + dấu sáp tròn chính giữa */
+  /* Màn mở phong thư + ảnh cô dâu chú rể trồi lên trước khi mở vào trong */
   #curtain-gate {
     position: fixed;
-    top: 0;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100%;
-    max-width: 480px;
+    inset: 0;
+    background: rgba(24, 8, 8, 0.92);
     z-index: 9999;
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 20px;
     cursor: pointer;
     touch-action: manipulation;
-    transition: opacity 0.9s ease 3.5s;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
   }
 
   #curtain-gate.fading {
     opacity: 0;
+    visibility: hidden;
     pointer-events: none;
   }
 
@@ -99,58 +97,104 @@
     display: none !important;
   }
 
-  .curtain-panel {
+  .envelope-stage {
+    position: relative;
+    width: 100%;
+    max-width: 360px;
+    height: 430px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+  }
+
+  #curtain-gate.zooming-in .envelope-stage {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+
+  /* Ảnh cô dâu chú rể nằm trong thư, trồi lên khi bấm mở */
+  .letter-photo-card {
     position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 50%;
-    background: repeating-linear-gradient(
-      90deg,
-      #8E2424 0px,
-      #A12C2C 9px,
-      #781B1B 18px
-    );
-    transition: transform 4.1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
-    box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.3);
-    will-change: transform;
+    bottom: 64px;
+    width: 82%;
+    height: 220px;
+    background: #FFFFFF;
+    padding: 8px 8px 26px;
+    border-radius: 14px;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+    z-index: 2;
+    transform: translateY(82px) scale(0.92);
+    opacity: 0;
+    transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.25s, opacity 0.7s ease 0.25s;
   }
 
-  .curtain-left {
-    left: 0;
-    border-right: 1px solid rgba(255, 255, 255, 0.28);
+  #curtain-gate.risen .letter-photo-card {
+    transform: translateY(-78px) scale(1);
+    opacity: 1;
   }
 
-  .curtain-right {
-    right: 0;
-    border-left: 1px solid rgba(255, 255, 255, 0.28);
+  .letter-photo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 20%;
+    border-radius: 10px;
+    display: block;
   }
 
-  #curtain-gate.opening .curtain-left {
-    transform: translateX(-103%);
+  .letter-photo-caption {
+    text-align: center;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--red-dark);
+    margin-top: 5px;
   }
 
-  #curtain-gate.opening .curtain-right {
-    transform: translateX(103%);
+  /* Thân phong thư đỏ */
+  .envelope-body {
+    position: relative;
+    width: 100%;
+    height: 215px;
+    background: linear-gradient(160deg, #9E2A2A, #6E1818);
+    border-radius: 14px 14px 20px 20px;
+    border: 1px solid rgba(255, 236, 194, 0.35);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+    z-index: 3;
+    overflow: hidden;
+  }
+
+  /* Nắp thư phía trước */
+  .envelope-pocket {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(168, 44, 44, 0.25), rgba(74, 14, 14, 0.92));
+    clip-path: polygon(0 28%, 50% 62%, 100% 28%, 100% 100%, 0 100%);
+    z-index: 4;
   }
 
   @keyframes sealPulse {
     0%, 100% {
-      transform: scale(1);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38), 0 0 0 0 rgba(248, 236, 206, 0.72);
+      transform: translate(-50%, -50%) scale(1);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4), 0 0 0 0 rgba(248, 236, 206, 0.72);
     }
     50% {
-      transform: scale(1.06);
+      transform: translate(-50%, -50%) scale(1.06);
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45), 0 0 0 10px rgba(248, 236, 206, 0);
     }
   }
 
   .wax-seal-btn {
-    position: relative;
-    z-index: 5;
-    width: 106px;
-    height: 106px;
+    position: absolute;
+    top: 58%;
+    left: 50%;
+    z-index: 6;
+    width: 98px;
+    height: 98px;
     border-radius: 50%;
-    border: 2px solid rgba(255, 250, 238, 0.92);
+    border: 2px solid rgba(255, 250, 238, 0.95);
     background: radial-gradient(circle at 30% 25%, #FFF6DF, #DFB86B 78%);
     color: var(--red-deep);
     font-family: 'Playfair Display', Georgia, serif;
@@ -163,13 +207,13 @@
     cursor: pointer;
     touch-action: manipulation;
     animation: sealPulse 1.7s ease-in-out infinite;
-    transition: transform 0.6s ease, opacity 0.6s ease;
+    transition: opacity 0.45s ease;
   }
 
-  #curtain-gate.opening .wax-seal-btn {
+  #curtain-gate.risen .wax-seal-btn {
     animation: none;
     opacity: 0;
-    transform: scale(0.75);
+    pointer-events: none;
   }
 
   @keyframes blinkImportant {
@@ -245,7 +289,7 @@
   .hero-box {
     position: relative;
     width: 100%;
-    aspect-ratio: 3 / 3.6;
+    aspect-ratio: 4 / 3.4;
     background: #FBEAE8;
     overflow: hidden;
   }
@@ -254,6 +298,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 50% 20%;
     display: none;
   }
 
@@ -270,7 +315,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    padding: 68px 16px 22px;
+    padding: 58px 16px 18px;
     background: linear-gradient(to top, rgba(45, 10, 10, 0.88) 0%, rgba(45, 10, 10, 0.38) 55%, rgba(45, 10, 10, 0) 100%);
     color: #FFFFFF;
     text-align: center;
@@ -280,10 +325,10 @@
     font-family: 'Great Vibes', 'Playfair Display', Georgia, serif;
     font-style: normal;
     font-weight: 400;
-    font-size: clamp(50px, 14vw, 66px);
+    font-size: clamp(46px, 13vw, 62px);
     letter-spacing: 1px;
     line-height: 1;
-    margin: 0 0 6px;
+    margin: 0 0 4px;
   }
 
   .hero-couple {
@@ -413,6 +458,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 50% 18%;
     display: none;
   }
 
@@ -656,6 +702,11 @@
     align-items: center;
     justify-content: center;
     cursor: pointer;
+    transition: transform 0.25s ease;
+  }
+
+  .marquee-card:active {
+    transform: scale(1.08);
   }
 
   .flip-grid {
@@ -743,6 +794,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 50% 20%;
     display: none;
   }
 
@@ -752,6 +804,51 @@
 
   .photo-slot.has-img svg {
     display: none;
+  }
+
+  /* Lightbox phóng to ảnh khi chạm */
+  .photo-lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 2500;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+
+  .photo-lightbox.open {
+    display: flex;
+  }
+
+  .photo-lightbox img {
+    max-width: 96vw;
+    max-height: 86vh;
+    border-radius: 14px;
+    object-fit: contain;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6);
+    animation: zoomInImg 0.25s ease;
+  }
+
+  @keyframes zoomInImg {
+    from { transform: scale(0.84); opacity: 0.4; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .lightbox-close-btn {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.2);
+    color: #FFFFFF;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 2501;
   }
 
   .rsvp-sec {
@@ -821,6 +918,14 @@
     font-weight: 700;
     cursor: pointer;
     touch-action: manipulation;
+  }
+
+  .notify-status {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--red-dark);
+    text-align: center;
+    font-weight: 600;
   }
 
   .wishes-list {
@@ -893,7 +998,7 @@
     border: 1px solid var(--border);
     border-radius: 16px;
     overflow: hidden;
-    min-height: 250px;
+    min-height: 260px;
     background: #FBEAE8;
     display: flex;
     align-items: flex-end;
@@ -906,6 +1011,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 50% 20%;
   }
 
   .thank-bg-img {
@@ -1056,7 +1162,8 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .curtain-panel,
+    .envelope-stage,
+    .letter-photo-card,
     .wax-seal-btn,
     .blink-key,
     .blink-badge,
@@ -1073,13 +1180,20 @@
 
 <audio id="weddingAudio" preload="metadata" loop playsinline src="cuoi-nhau-di.mp3"></audio>
 
-<div id="curtain-gate" role="button" tabindex="0" aria-label="Chạm để mở thiệp">
-  <div class="curtain-panel curtain-left"></div>
-  <div class="curtain-panel curtain-right"></div>
-  <button type="button" class="wax-seal-btn" id="openCurtainBtn">
-    <span>D &amp; Q</span>
-    <small style="font-family:'Be Vietnam Pro',sans-serif;font-size:9px;letter-spacing:1.2px;margin-top:2px;">MỞ THIỆP</small>
-  </button>
+<div id="curtain-gate" role="button" tabindex="0" aria-label="Chạm để mở phong thư">
+  <div class="envelope-stage">
+    <div class="letter-photo-card">
+      <img src="MR_T3768 (12).JPG" alt="Việt Dũng &amp; Như Quỳnh" />
+      <div class="letter-photo-caption">Việt Dũng ♥ Như Quỳnh</div>
+    </div>
+    <div class="envelope-body">
+      <div class="envelope-pocket"></div>
+    </div>
+    <button type="button" class="wax-seal-btn" id="openCurtainBtn">
+      <span>D &amp; Q</span>
+      <small style="font-family:'Be Vietnam Pro',sans-serif;font-size:9px;letter-spacing:1.2px;margin-top:2px;">MỞ THƯ</small>
+    </button>
+  </div>
 </div>
 
 <div class="mobile-wrap" id="appRoot">
@@ -1090,29 +1204,7 @@
 
   <section class="hero-box has-img" id="heroBox">
     <svg class="hero-svg" viewBox="0 0 600 720" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <linearGradient id="skyHero" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#FDECEC" />
-          <stop offset="65%" stop-color="#FFF9F7" />
-          <stop offset="100%" stop-color="#F4D3CE" />
-        </linearGradient>
-      </defs>
-      <rect width="600" height="720" fill="url(#skyHero)" />
-      <circle cx="485" cy="125" r="56" fill="#F9E5B8" opacity="0.85" />
-      <path d="M0 510 Q160 450 320 495 T600 475 L600 720 L0 720 Z" fill="#C97A7A" />
-      <path d="M0 555 Q210 510 410 550 T600 535 L600 720 L0 720 Z" fill="#A44A4A" />
-      <ellipse cx="268" cy="442" rx="34" ry="88" fill="#FFFFFF" />
-      <path d="M242 385 Q268 415 294 385 L302 525 L234 525 Z" fill="#FFFDF9" />
-      <circle cx="268" cy="342" r="22" fill="#F2D2B6" />
-      <path d="M248 336 Q268 312 288 336 Q284 352 268 350 Q252 352 248 336 Z" fill="#4A3728" />
-      <rect x="312" y="352" width="48" height="148" rx="14" fill="#6E1818" />
-      <polygon points="324,352 336,396 348,352" fill="#FFFFFF" />
-      <circle cx="336" cy="328" r="23" fill="#ECC8A8" />
-      <path d="M314 323 Q336 298 358 323 Q354 312 336 310 Q318 312 314 323 Z" fill="#2E241B" />
-      <line x1="290" y1="430" x2="314" y2="424" stroke="#ECC8A8" stroke-width="8" stroke-linecap="round" />
-      <circle cx="302" cy="426" r="11" fill="#E06C6C" />
-      <circle cx="295" cy="422" r="8" fill="#F4C095" />
-      <circle cx="309" cy="423" r="8" fill="#DFBE7B" />
+      <rect width="600" height="720" fill="#FDECEC" />
     </svg>
     <img id="heroImg" src="MR_T3768 (12).JPG" alt="Ảnh cưới chính" />
     <div class="hero-scrim">
@@ -1123,7 +1215,7 @@
   </section>
 
   <div class="photo-toolbar">
-    <span>Ảnh bìa &amp; album có thể đổi ảnh từ máy</span>
+    <span>Chạm vào ảnh ở album để phóng to xem rõ</span>
     <button type="button" class="btn-pick-img" id="pickHeroBtn">+ Đổi ảnh bìa</button>
     <input type="file" id="heroFileInput" accept="image/*" hidden />
   </div>
@@ -1156,25 +1248,17 @@
     </div>
 
     <div class="pair-grid">
-      <div class="pair-card has-img" id="groomCard" title="Chạm để chọn ảnh chú rể">
+      <div class="pair-card has-img" id="groomCard" title="Chạm để xem hoặc đổi ảnh chú rể">
         <span class="card-pick-tag">+ Ảnh</span>
         <div class="pair-thumb">
-          <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
-            <circle cx="32" cy="22" r="11" fill="#8E2424" opacity="0.75" />
-            <path d="M14 54c0-10 8-17 18-17s18 7 18 17" fill="#8E2424" opacity="0.55" />
-          </svg>
           <img id="groomImg" src="MR_T3768 (25).JPG" alt="Chú rể Việt Dũng" />
         </div>
         <div class="pair-role">CHÚ RỂ</div>
         <div class="pair-script-name">Việt Dũng</div>
       </div>
-      <div class="pair-card has-img" id="brideCard" title="Chạm để chọn ảnh cô dâu">
+      <div class="pair-card has-img" id="brideCard" title="Chạm để xem hoặc đổi ảnh cô dâu">
         <span class="card-pick-tag">+ Ảnh</span>
         <div class="pair-thumb">
-          <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
-            <circle cx="32" cy="22" r="11" fill="#B63B3B" opacity="0.8" />
-            <path d="M13 54c1-11 8.5-18 19-18s18 7 19 18" fill="#B63B3B" opacity="0.6" />
-          </svg>
           <img id="brideImg" src="MR_T3768 (29).JPG" alt="Cô dâu Như Quỳnh" />
         </div>
         <div class="pair-role">CÔ DÂU</div>
@@ -1220,7 +1304,7 @@
 
   <section class="gallery-sec">
     <h2 class="golden-script">Album Ảnh Cưới</h2>
-    <p class="gallery-desc">12 khung ảnh chia 3 mục — mỗi mục chạy một hiệu ứng riêng. Chạm từng ô để chọn ảnh từ điện thoại.</p>
+    <p class="gallery-desc">Chạm vào ảnh đang chạy hoặc bất kỳ ô nào để phóng to xem rõ.</p>
 
     <h3 class="chapter-heading">1. Khoảnh Khắc Đầu Tiên (Ảnh 1–4) • Trượt Ngang</h3>
     <div class="marquee-viewport">
@@ -1232,8 +1316,6 @@
 
     <h3 class="chapter-heading">3. Ngày Chung Đôi (Ảnh 9–12) • Phóng Thu Lướt Nổi</h3>
     <div class="kenburns-grid" id="kenburnsGrid"></div>
-
-    <input type="file" id="galleryFileInput" accept="image/*" hidden />
   </section>
 
   <section class="rsvp-sec">
@@ -1260,6 +1342,7 @@
         <button type="button" class="btn-gift-outline" id="openGiftBtn">Gửi quà mừng cưới</button>
       </form>
 
+      <div class="notify-status" id="notifyStatus"></div>
       <div class="wishes-list" id="wishesList"></div>
     </div>
   </section>
@@ -1273,14 +1356,8 @@
       <div class="cd-tile"><span class="cd-num" id="cdSecs">00</span><span class="cd-txt">Giây</span></div>
     </div>
 
-    <div class="thank-card" id="thankCard">
-      <svg class="thank-bg-svg" viewBox="0 0 480 260" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
-        <rect width="480" height="260" fill="#FDECEC" />
-        <circle cx="240" cy="115" r="72" fill="#F9E5B8" opacity="0.7" />
-        <path d="M0 205 Q120 175 240 198 T480 185 L480 260 L0 260 Z" fill="#C97A7A" />
-        <path d="M0 225 Q160 200 320 222 T480 212 L480 260 L0 260 Z" fill="#8E2424" />
-      </svg>
-      <img class="thank-bg-img" id="thankBgImg" alt="Ảnh cảm ơn" />
+    <div class="thank-card has-img" id="thankCard">
+      <img class="thank-bg-img" id="thankBgImg" src="MR_T3768 (90).JPG" alt="Việt Dũng &amp; Như Quỳnh cảm ơn" />
       <div class="thank-overlay">
         <p class="thank-msg">Chân thành cảm ơn sự hiện diện và lời chúc phúc ấm áp của quý khách dành cho Việt Dũng &amp; Như Quỳnh.</p>
       </div>
@@ -1290,6 +1367,12 @@
   <footer class="foot-strip">
     THIỆP MỜI CƯỚI ĐIỆN TỬ • VIỆT DŨNG &amp; NHƯ QUỲNH • 2026
   </footer>
+</div>
+
+<!-- Lightbox phóng to ảnh khi chạm -->
+<div class="photo-lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+  <button type="button" class="lightbox-close-btn" id="closeLightboxBtn" aria-label="Đóng ảnh">&times;</button>
+  <img id="lightboxImg" src="" alt="Ảnh cưới phóng to" />
 </div>
 
 <div class="modal-bg" id="giftModal" role="dialog" aria-modal="true" aria-labelledby="giftModalTitle">
@@ -1310,6 +1393,9 @@
 
 <script>
 (function() {
+  // Dán URL Google Apps Script Web App hoặc endpoint nhận thông báo vào đây nếu muốn nhận tin tự động:
+  const RSVP_WEBHOOK_URL = '';
+
   const curtainGate = document.getElementById('curtain-gate');
   const openCurtainBtn = document.getElementById('openCurtainBtn');
   const audio = document.getElementById('weddingAudio');
@@ -1324,18 +1410,28 @@
     showToast._t = setTimeout(() => el.classList.remove('show'), 2400);
   }
 
+  // 1. Bấm mở phong thư -> ảnh trồi lên trước -> rồi mở vào thiệp
   let curtainOpened = false;
   function openCurtain() {
     if (curtainOpened || !curtainGate) return;
     curtainOpened = true;
-    curtainGate.classList.add('opening');
-    curtainGate.classList.add('fading');
+    curtainGate.classList.add('risen');
+
     if (audio && audio.paused) {
       audio.play().then(() => setMusicUI(true)).catch(() => {});
     }
+
+    setTimeout(() => {
+      curtainGate.classList.add('zooming-in');
+    }, 1350);
+
+    setTimeout(() => {
+      curtainGate.classList.add('fading');
+    }, 1850);
+
     setTimeout(() => {
       curtainGate.classList.add('hidden-gate');
-    }, 4500);
+    }, 2650);
   }
 
   if (openCurtainBtn) {
@@ -1369,7 +1465,7 @@
           showToast('Đã bật nhạc nền');
         }).catch(() => {
           setMusicUI(true);
-          showToast('Chưa tìm thấy file nhạc hoặc trình duyệt chặn');
+          showToast('Chạm lại hoặc kiểm tra file nhạc');
         });
       } else {
         audio.pause();
@@ -1379,7 +1475,33 @@
     });
   }
 
-  // Danh sách 12 ảnh cho 3 mục album (dùng 10 ảnh có sẵn trên repo)
+  // Lightbox phóng to khi chạm ảnh
+  const photoLightbox = document.getElementById('photoLightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const closeLightboxBtn = document.getElementById('closeLightboxBtn');
+
+  function openPhotoZoom(src) {
+    if (!src || !photoLightbox || !lightboxImg) return;
+    lightboxImg.src = src;
+    photoLightbox.classList.add('open');
+  }
+
+  function closePhotoZoom() {
+    if (!photoLightbox) return;
+    photoLightbox.classList.remove('open');
+  }
+
+  if (closeLightboxBtn) {
+    closeLightboxBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closePhotoZoom();
+    });
+  }
+  if (photoLightbox) {
+    photoLightbox.addEventListener('click', closePhotoZoom);
+  }
+
+  // 2 & 3. Album 12 ảnh chia 3 mục, chạm vào sẽ phóng to
   const gallerySources = [
     'MR_T3768 (12).JPG',
     'MR_T3768 (25).JPG',
@@ -1398,75 +1520,40 @@
   const marqueeTrack = document.getElementById('marqueeTrack');
   const flipGrid = document.getElementById('flipGrid');
   const kenburnsGrid = document.getElementById('kenburnsGrid');
-  const galleryFileInput = document.getElementById('galleryFileInput');
-  let activeGallerySlotIndex = null;
 
-  function makePlaceholderSvg(idx, src) {
-    return `<svg width="44" height="44" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <rect x="6" y="9" width="36" height="30" rx="5" stroke="#8E2424" stroke-width="2" opacity="0.6"/>
-      <circle cx="17" cy="19" r="3" fill="#8E2424" opacity="0.6"/>
-      <path d="M9 34l9-9 7 6 6-5 8 8" stroke="#8E2424" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
-    </svg><img src="${src}" alt="Ảnh cưới ${idx}" />`;
-  }
-
-  const slotElements = [];
-  for (let i = 1; i <= 12; i++) {
-    const src = gallerySources[i - 1];
+  function createSlotElement(idx, src, extraClass) {
     const el = document.createElement('div');
-    el.className = 'photo-slot has-img';
-    el.dataset.slot = String(i);
-    el.innerHTML = `<span class="slot-badge">#${i}</span>` + makePlaceholderSvg(i, src);
-    el.addEventListener('click', () => {
-      activeGallerySlotIndex = i;
-      if (galleryFileInput) galleryFileInput.click();
+    el.className = 'photo-slot has-img' + (extraClass ? ' ' + extraClass : '');
+    el.dataset.slot = String(idx);
+    el.innerHTML = `<span class="slot-badge">#${idx}</span><img src="${src}" alt="Ảnh cưới ${idx}" />`;
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openPhotoZoom(src);
     });
-    slotElements.push(el);
+    return el;
   }
 
   if (marqueeTrack) {
     for (let repeat = 0; repeat < 2; repeat++) {
       for (let i = 0; i < 4; i++) {
-        const clone = slotElements[i].cloneNode(true);
-        clone.classList.add('marquee-card');
-        clone.addEventListener('click', () => {
-          activeGallerySlotIndex = i + 1;
-          if (galleryFileInput) galleryFileInput.click();
-        });
-        marqueeTrack.appendChild(clone);
+        marqueeTrack.appendChild(createSlotElement(i + 1, gallerySources[i], 'marquee-card'));
       }
     }
   }
 
   if (flipGrid) {
     for (let i = 4; i < 8; i++) {
-      slotElements[i].classList.add('flip-card');
-      flipGrid.appendChild(slotElements[i]);
+      flipGrid.appendChild(createSlotElement(i + 1, gallerySources[i], 'flip-card'));
     }
   }
 
   if (kenburnsGrid) {
     for (let i = 8; i < 12; i++) {
-      slotElements[i].classList.add('kenburns-card');
-      kenburnsGrid.appendChild(slotElements[i]);
+      kenburnsGrid.appendChild(createSlotElement(i + 1, gallerySources[i], 'kenburns-card'));
     }
   }
 
-  if (galleryFileInput) {
-    galleryFileInput.addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file || !activeGallerySlotIndex) return;
-      const url = URL.createObjectURL(file);
-      document.querySelectorAll(`.photo-slot[data-slot="${activeGallerySlotIndex}"]`).forEach((node) => {
-        const img = node.querySelector('img');
-        if (img) img.src = url;
-        node.classList.add('has-img');
-      });
-      showToast(`Đã cập nhật Ảnh #${activeGallerySlotIndex}`);
-      galleryFileInput.value = '';
-    });
-  }
-
-  // Đổi ảnh bìa, chú rể, cô dâu
+  // Đổi ảnh bìa từ máy nếu cần
   const pickHeroBtn = document.getElementById('pickHeroBtn');
   const heroFileInput = document.getElementById('heroFileInput');
   const heroBox = document.getElementById('heroBox');
@@ -1485,27 +1572,11 @@
     });
   }
 
-  function bindPairPicker(cardId, imgId, label) {
-    const card = document.getElementById(cardId);
-    const img = document.getElementById(imgId);
-    if (!card || !img) return;
-    const input = document.createElement('input');
-    input.type = 'file';
-    input.accept = 'image/*';
-    input.hidden = true;
-    card.appendChild(input);
-    card.addEventListener('click', () => input.click());
-    input.addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      img.src = URL.createObjectURL(file);
-      card.classList.add('has-img');
-      showToast(`Đã chọn ảnh ${label}`);
-      input.value = '';
-    });
-  }
-  bindPairPicker('groomCard', 'groomImg', 'chú rể');
-  bindPairPicker('brideCard', 'brideImg', 'cô dâu');
+  // Chạm vào ảnh chú rể / cô dâu để phóng to
+  const groomImg = document.getElementById('groomImg');
+  const brideImg = document.getElementById('brideImg');
+  if (groomImg) groomImg.addEventListener('click', () => openPhotoZoom(groomImg.src));
+  if (brideImg) brideImg.addEventListener('click', () => openPhotoZoom(brideImg.src));
 
   // Đếm ngược tới 19/12/2026 17:00
   const targetDate = new Date('2026-12-19T17:00:00+07:00').getTime();
@@ -1535,11 +1606,13 @@
   updateCountdown();
   setInterval(updateCountdown, 1000);
 
-  // RSVP & Lời chúc
+  // 5. RSVP + gửi thông báo về webhook (nếu đã cấu hình RSVP_WEBHOOK_URL)
   const rsvpForm = document.getElementById('rsvpForm');
   const wishesList = document.getElementById('wishesList');
+  const notifyStatus = document.getElementById('notifyStatus');
+
   if (rsvpForm && wishesList) {
-    rsvpForm.addEventListener('submit', (e) => {
+    rsvpForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = document.getElementById('guestName').value.trim();
       const attend = document.getElementById('guestAttend').value;
@@ -1551,7 +1624,29 @@
       card.innerHTML = `<div class="wish-top"><span>${name}</span><span>${attend}</span></div><div>${wish}</div>`;
       wishesList.prepend(card);
       rsvpForm.reset();
-      showToast('Đã ghi nhận xác nhận & lời chúc');
+
+      if (RSVP_WEBHOOK_URL) {
+        try {
+          await fetch(RSVP_WEBHOOK_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name,
+              attend,
+              wish,
+              time: new Date().toLocaleString('vi-VN')
+            })
+          });
+          if (notifyStatus) notifyStatus.textContent = 'Đã gửi xác nhận & báo tin thành công.';
+        } catch (err) {
+          if (notifyStatus) notifyStatus.textContent = 'Đã lưu lời chúc trên thiệp (kiểm tra lại kết nối nhận tin).';
+        }
+      } else if (notifyStatus) {
+        notifyStatus.textContent = 'Đã ghi nhận lời chúc trên thiệp. Dán link Webhook vào RSVP_WEBHOOK_URL để nhận thông báo đẩy từ xa.';
+      }
+
+      showToast('Đã gửi xác nhận & lời chúc');
     });
   }
 
