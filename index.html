@@ -1071,9 +1071,7 @@
 </head>
 <body>
 
-<audio id="weddingAudio" preload="metadata" loop playsinline
-  src="https://github.com/daongoctw-blip/duyhungtv/raw/refs/heads/main/cuoi-nhau-di.mp3">
-</audio>
+<audio id="weddingAudio" preload="metadata" loop playsinline src="cuoi-nhau-di.mp3"></audio>
 
 <div id="curtain-gate" role="button" tabindex="0" aria-label="Chạm để mở thiệp">
   <div class="curtain-panel curtain-left"></div>
@@ -1090,7 +1088,7 @@
     <button type="button" class="music-chip" id="musicBtn" aria-pressed="false">♪ Bật nhạc</button>
   </header>
 
-  <section class="hero-box" id="heroBox">
+  <section class="hero-box has-img" id="heroBox">
     <svg class="hero-svg" viewBox="0 0 600 720" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
       <defs>
         <linearGradient id="skyHero" x1="0" y1="0" x2="0" y2="1">
@@ -1116,7 +1114,7 @@
       <circle cx="295" cy="422" r="8" fill="#F4C095" />
       <circle cx="309" cy="423" r="8" fill="#DFBE7B" />
     </svg>
-    <img id="heroImg" alt="Ảnh cưới chính" />
+    <img id="heroImg" src="MR_T3768 (12).JPG" alt="Ảnh cưới chính" />
     <div class="hero-scrim">
       <div class="script-wedding">Wedding</div>
       <h1 class="hero-couple">VIỆT DŨNG &amp; NHƯ QUỲNH</h1>
@@ -1158,26 +1156,26 @@
     </div>
 
     <div class="pair-grid">
-      <div class="pair-card" id="groomCard" title="Chạm để chọn ảnh chú rể">
+      <div class="pair-card has-img" id="groomCard" title="Chạm để chọn ảnh chú rể">
         <span class="card-pick-tag">+ Ảnh</span>
         <div class="pair-thumb">
           <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
             <circle cx="32" cy="22" r="11" fill="#8E2424" opacity="0.75" />
             <path d="M14 54c0-10 8-17 18-17s18 7 18 17" fill="#8E2424" opacity="0.55" />
           </svg>
-          <img id="groomImg" alt="Chú rể Việt Dũng" />
+          <img id="groomImg" src="MR_T3768 (25).JPG" alt="Chú rể Việt Dũng" />
         </div>
         <div class="pair-role">CHÚ RỂ</div>
         <div class="pair-script-name">Việt Dũng</div>
       </div>
-      <div class="pair-card" id="brideCard" title="Chạm để chọn ảnh cô dâu">
+      <div class="pair-card has-img" id="brideCard" title="Chạm để chọn ảnh cô dâu">
         <span class="card-pick-tag">+ Ảnh</span>
         <div class="pair-thumb">
           <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
             <circle cx="32" cy="22" r="11" fill="#B63B3B" opacity="0.8" />
             <path d="M13 54c1-11 8.5-18 19-18s18 7 19 18" fill="#B63B3B" opacity="0.6" />
           </svg>
-          <img id="brideImg" alt="Cô dâu Như Quỳnh" />
+          <img id="brideImg" src="MR_T3768 (29).JPG" alt="Cô dâu Như Quỳnh" />
         </div>
         <div class="pair-role">CÔ DÂU</div>
         <div class="pair-script-name">Như Quỳnh</div>
@@ -1278,258 +1276,300 @@
     <div class="thank-card" id="thankCard">
       <svg class="thank-bg-svg" viewBox="0 0 480 260" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
         <rect width="480" height="260" fill="#FDECEC" />
-        <circle cx="240" cy="115" r="72" fill="#F9E5B8" opacity="0.85" />
-        <path d="M0 195 Q120 155 240 190 T480 175 L480 260 L0 260 Z" fill="#B64B4B" />
+        <circle cx="240" cy="115" r="72" fill="#F9E5B8" opacity="0.7" />
+        <path d="M0 205 Q120 175 240 198 T480 185 L480 260 L0 260 Z" fill="#C97A7A" />
+        <path d="M0 225 Q160 200 320 222 T480 212 L480 260 L0 260 Z" fill="#8E2424" />
       </svg>
-      <img class="thank-bg-img" id="thankImg" alt="Ảnh cảm ơn" />
+      <img class="thank-bg-img" id="thankBgImg" alt="Ảnh cảm ơn" />
       <div class="thank-overlay">
-        <p class="thank-msg">Sự hiện diện và lời chúc phúc của bạn là món quà trân quý nhất dành cho Việt Dũng &amp; Như Quỳnh.</p>
+        <p class="thank-msg">Chân thành cảm ơn sự hiện diện và lời chúc phúc ấm áp của quý khách dành cho Việt Dũng &amp; Như Quỳnh.</p>
       </div>
     </div>
   </section>
 
   <footer class="foot-strip">
-    VIỆT DŨNG ♥ NHƯ QUỲNH • 19–20/12/2026
+    THIỆP MỜI CƯỚI ĐIỆN TỬ • VIỆT DŨNG &amp; NHƯ QUỲNH • 2026
   </footer>
 </div>
 
 <div class="modal-bg" id="giftModal" role="dialog" aria-modal="true" aria-labelledby="giftModalTitle">
   <div class="modal-panel">
-    <h3 id="giftModalTitle" style="margin:0 0 8px;color:var(--red-dark);">Quà Mừng Cưới</h3>
-    <p style="font-size:13px;color:var(--muted);margin:0 0 14px;">Cảm ơn tình cảm yêu thương của bạn dành cho gia đình hai bên.</p>
-    <button type="button" class="btn-red" id="closeGiftBtn">Đóng</button>
+    <h3 id="giftModalTitle" style="margin:0 0 8px;color:var(--red-dark);font-family:'Playfair Display',serif;">Gửi Quà Mừng Cưới</h3>
+    <p style="font-size:13px;color:var(--muted);margin:0 0 14px;">
+      Tình cảm của bạn là món quà quý giá nhất đối với gia đình chúng mình.
+    </p>
+    <div style="background:var(--red-soft);border:1px dashed var(--red);border-radius:12px;padding:12px;font-size:13px;margin-bottom:14px;text-align:left;">
+      <div><strong>Chủ tài khoản:</strong> ĐÀO DUY HÙNG / LƯU THỊ HẰNG</div>
+      <div><strong>Nội dung:</strong> Mung cuoi Viet Dung Nhu Quynh</div>
+    </div>
+    <button type="button" class="btn-red" id="closeGiftBtn" style="width:100%;">Đóng</button>
   </div>
 </div>
 
 <div class="toast-pop" id="toastPop" role="status" aria-live="polite"></div>
 
 <script>
-(function () {
-  const audio = document.getElementById('weddingAudio');
-  const musicBtn = document.getElementById('musicBtn');
+(function() {
   const curtainGate = document.getElementById('curtain-gate');
   const openCurtainBtn = document.getElementById('openCurtainBtn');
-  const toastEl = document.getElementById('toastPop');
+  const audio = document.getElementById('weddingAudio');
+  const musicBtn = document.getElementById('musicBtn');
 
   function showToast(msg) {
-    toastEl.textContent = msg;
-    toastEl.classList.add('show');
+    const el = document.getElementById('toastPop');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
     clearTimeout(showToast._t);
-    showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2400);
+    showToast._t = setTimeout(() => el.classList.remove('show'), 2400);
   }
-
-  function updateMusicUI(playing) {
-    musicBtn.textContent = playing ? '♪ Đang phát nhạc' : '♪ Bật nhạc';
-    musicBtn.classList.toggle('playing', playing);
-    musicBtn.setAttribute('aria-pressed', String(playing));
-  }
-
-  function toggleMusic(forcePlay) {
-    if (!audio) return;
-    if (forcePlay === true || audio.paused) {
-      audio.play().then(() => updateMusicUI(true)).catch(() => {
-        updateMusicUI(false);
-        showToast('Chạm nút "♪ Bật nhạc" để phát nhạc');
-      });
-    } else {
-      audio.pause();
-      updateMusicUI(false);
-    }
-  }
-
-  musicBtn.addEventListener('click', () => toggleMusic());
-  audio.addEventListener('play', () => updateMusicUI(true));
-  audio.addEventListener('pause', () => updateMusicUI(false));
 
   let curtainOpened = false;
   function openCurtain() {
-    if (curtainOpened) return;
+    if (curtainOpened || !curtainGate) return;
     curtainOpened = true;
     curtainGate.classList.add('opening');
     curtainGate.classList.add('fading');
-    toggleMusic(true);
+    if (audio && audio.paused) {
+      audio.play().then(() => setMusicUI(true)).catch(() => {});
+    }
     setTimeout(() => {
       curtainGate.classList.add('hidden-gate');
     }, 4500);
   }
 
-  openCurtainBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    openCurtain();
-  });
-  curtainGate.addEventListener('click', openCurtain);
-  curtainGate.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
+  if (openCurtainBtn) {
+    openCurtainBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
       openCurtain();
-    }
-  });
-
-  const heroBox = document.getElementById('heroBox');
-  const heroImg = document.getElementById('heroImg');
-  const pickHeroBtn = document.getElementById('pickHeroBtn');
-  const heroFileInput = document.getElementById('heroFileInput');
-  const groomCard = document.getElementById('groomCard');
-  const groomImg = document.getElementById('groomImg');
-  const brideCard = document.getElementById('brideCard');
-  const brideImg = document.getElementById('brideImg');
-
-  let singleTarget = null;
-  function pickSingleImage(target) {
-    singleTarget = target;
-    heroFileInput.value = '';
-    heroFileInput.click();
+    });
+  }
+  if (curtainGate) {
+    curtainGate.addEventListener('click', openCurtain);
+    curtainGate.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openCurtain();
+      }
+    });
   }
 
-  pickHeroBtn.addEventListener('click', () => pickSingleImage('hero'));
-  groomCard.addEventListener('click', () => pickSingleImage('groom'));
-  brideCard.addEventListener('click', () => pickSingleImage('bride'));
+  function setMusicUI(playing) {
+    if (!musicBtn) return;
+    musicBtn.classList.toggle('playing', playing);
+    musicBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    musicBtn.textContent = playing ? '♫ Đang phát nhạc' : '♪ Bật nhạc';
+  }
 
-  heroFileInput.addEventListener('change', (e) => {
-    const file = e.target.files && e.target.files[0];
-    if (!file || !singleTarget) return;
-    const url = URL.createObjectURL(file);
-    if (singleTarget === 'hero') {
-      heroImg.src = url;
-      heroBox.classList.add('has-img');
-    } else if (singleTarget === 'groom') {
-      groomImg.src = url;
-      groomCard.classList.add('has-img');
-    } else if (singleTarget === 'bride') {
-      brideImg.src = url;
-      brideCard.classList.add('has-img');
-    }
-    showToast('Đã cập nhật ảnh');
-  });
+  if (musicBtn && audio) {
+    musicBtn.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play().then(() => {
+          setMusicUI(true);
+          showToast('Đã bật nhạc nền');
+        }).catch(() => {
+          setMusicUI(true);
+          showToast('Chưa tìm thấy file nhạc hoặc trình duyệt chặn');
+        });
+      } else {
+        audio.pause();
+        setMusicUI(false);
+        showToast('Đã tắt nhạc nền');
+      }
+    });
+  }
+
+  // Danh sách 12 ảnh cho 3 mục album (dùng 10 ảnh có sẵn trên repo)
+  const gallerySources = [
+    'MR_T3768 (12).JPG',
+    'MR_T3768 (25).JPG',
+    'MR_T3768 (29).JPG',
+    'MR_T3768 (35).JPG',
+    'MR_T3768 (36).JPG',
+    'MR_T3768 (37).JPG',
+    'MR_T3768 (46).JPG',
+    'MR_T3768 (76).JPG',
+    'MR_T3768 (82).JPG',
+    'MR_T3768 (90).JPG',
+    'MR_T3768 (82).JPG',
+    'MR_T3768 (90).JPG'
+  ];
 
   const marqueeTrack = document.getElementById('marqueeTrack');
   const flipGrid = document.getElementById('flipGrid');
   const kenburnsGrid = document.getElementById('kenburnsGrid');
   const galleryFileInput = document.getElementById('galleryFileInput');
-  const slotImgs = {};
-  let activeSlotIndex = null;
+  let activeGallerySlotIndex = null;
 
-  function makeSlotSVG(idx) {
+  function makePlaceholderSvg(idx, src) {
     return `<svg width="44" height="44" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <rect x="6" y="10" width="36" height="28" rx="5" stroke="#8E2424" stroke-width="2" stroke-dasharray="4 3" />
-      <circle cx="18" cy="20" r="3.5" fill="#8E2424" opacity="0.65" />
-      <path d="M10 34l9-8 7 6 6-5 10 7" stroke="#8E2424" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-      <text x="24" y="45" text-anchor="middle" fill="#6E4B4B" font-size="7">#${idx}</text>
-    </svg>`;
+      <rect x="6" y="9" width="36" height="30" rx="5" stroke="#8E2424" stroke-width="2" opacity="0.6"/>
+      <circle cx="17" cy="19" r="3" fill="#8E2424" opacity="0.6"/>
+      <path d="M9 34l9-9 7 6 6-5 8 8" stroke="#8E2424" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+    </svg><img src="${src}" alt="Ảnh cưới ${idx}" />`;
   }
 
-  function createSlotElement(idx, extraClass) {
+  const slotElements = [];
+  for (let i = 1; i <= 12; i++) {
+    const src = gallerySources[i - 1];
     const el = document.createElement('div');
-    el.className = `photo-slot ${extraClass}`;
-    el.dataset.slot = String(idx);
-    el.innerHTML = `<span class="slot-badge">+ Ảnh ${idx}</span>${makeSlotSVG(idx)}<img alt="Ảnh cưới ${idx}" />`;
-    const img = el.querySelector('img');
-    slotImgs[idx] = { el, img };
+    el.className = 'photo-slot has-img';
+    el.dataset.slot = String(i);
+    el.innerHTML = `<span class="slot-badge">#${i}</span>` + makePlaceholderSvg(i, src);
     el.addEventListener('click', () => {
-      activeSlotIndex = idx;
-      galleryFileInput.value = '';
-      galleryFileInput.click();
+      activeGallerySlotIndex = i;
+      if (galleryFileInput) galleryFileInput.click();
     });
-    return el;
+    slotElements.push(el);
   }
 
-  for (let i = 1; i <= 4; i++) marqueeTrack.appendChild(createSlotElement(i, 'marquee-card'));
-  for (let i = 1; i <= 4; i++) {
-    const dup = createSlotElement(i, 'marquee-card');
-    dup.setAttribute('aria-hidden', 'true');
-    marqueeTrack.appendChild(dup);
-  }
-
-  for (let i = 5; i <= 8; i++) flipGrid.appendChild(createSlotElement(i, 'flip-card'));
-  for (let i = 9; i <= 12; i++) kenburnsGrid.appendChild(createSlotElement(i, 'kenburns-card'));
-
-  galleryFileInput.addEventListener('change', (e) => {
-    const file = e.target.files && e.target.files[0];
-    if (!file || !activeSlotIndex) return;
-    const url = URL.createObjectURL(file);
-    const matches = document.querySelectorAll(`.photo-slot[data-slot="${activeSlotIndex}"]`);
-    matches.forEach((slot) => {
-      const imgEl = slot.querySelector('img');
-      if (imgEl) imgEl.src = url;
-      slot.classList.add('has-img');
-    });
-    showToast(`Đã chọn ảnh cho khung #${activeSlotIndex}`);
-  });
-
-  const rsvpForm = document.getElementById('rsvpForm');
-  const wishesList = document.getElementById('wishesList');
-  const STORAGE_KEY = 'wedding_dq_2026_wishes_v1';
-
-  function loadWishes() {
-    try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-    } catch (_) {
-      return [];
+  if (marqueeTrack) {
+    for (let repeat = 0; repeat < 2; repeat++) {
+      for (let i = 0; i < 4; i++) {
+        const clone = slotElements[i].cloneNode(true);
+        clone.classList.add('marquee-card');
+        clone.addEventListener('click', () => {
+          activeGallerySlotIndex = i + 1;
+          if (galleryFileInput) galleryFileInput.click();
+        });
+        marqueeTrack.appendChild(clone);
+      }
     }
   }
 
-  function renderWishes() {
-    const list = loadWishes();
-    wishesList.innerHTML = '';
-    list.slice(0, 12).forEach((item) => {
-      const card = document.createElement('div');
-      card.className = 'wish-card';
-      card.innerHTML = `<div class="wish-top"><span>${escapeHtml(item.name)}</span><span>${escapeHtml(item.attend)}</span></div><div>${escapeHtml(item.wish || 'Chúc hai bạn trăm năm hạnh phúc!')}</div>`;
-      wishesList.appendChild(card);
+  if (flipGrid) {
+    for (let i = 4; i < 8; i++) {
+      slotElements[i].classList.add('flip-card');
+      flipGrid.appendChild(slotElements[i]);
+    }
+  }
+
+  if (kenburnsGrid) {
+    for (let i = 8; i < 12; i++) {
+      slotElements[i].classList.add('kenburns-card');
+      kenburnsGrid.appendChild(slotElements[i]);
+    }
+  }
+
+  if (galleryFileInput) {
+    galleryFileInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file || !activeGallerySlotIndex) return;
+      const url = URL.createObjectURL(file);
+      document.querySelectorAll(`.photo-slot[data-slot="${activeGallerySlotIndex}"]`).forEach((node) => {
+        const img = node.querySelector('img');
+        if (img) img.src = url;
+        node.classList.add('has-img');
+      });
+      showToast(`Đã cập nhật Ảnh #${activeGallerySlotIndex}`);
+      galleryFileInput.value = '';
     });
   }
 
-  function escapeHtml(str) {
-    return String(str).replace(/[&<>"']/g, (m) => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    }[m]));
+  // Đổi ảnh bìa, chú rể, cô dâu
+  const pickHeroBtn = document.getElementById('pickHeroBtn');
+  const heroFileInput = document.getElementById('heroFileInput');
+  const heroBox = document.getElementById('heroBox');
+  const heroImg = document.getElementById('heroImg');
+
+  if (pickHeroBtn && heroFileInput) {
+    pickHeroBtn.addEventListener('click', () => heroFileInput.click());
+    heroFileInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      if (heroImg) heroImg.src = url;
+      if (heroBox) heroBox.classList.add('has-img');
+      showToast('Đã đổi ảnh bìa');
+      heroFileInput.value = '';
+    });
   }
 
-  rsvpForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = document.getElementById('guestName').value.trim();
-    const attend = document.getElementById('guestAttend').value;
-    const wish = document.getElementById('guestWish').value.trim();
-    if (!name) return;
-    const list = loadWishes();
-    list.unshift({ name, attend, wish });
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-    } catch (_) {}
-    renderWishes();
-    rsvpForm.reset();
-    showToast('Đã gửi xác nhận & lời chúc!');
-  });
+  function bindPairPicker(cardId, imgId, label) {
+    const card = document.getElementById(cardId);
+    const img = document.getElementById(imgId);
+    if (!card || !img) return;
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*';
+    input.hidden = true;
+    card.appendChild(input);
+    card.addEventListener('click', () => input.click());
+    input.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      img.src = URL.createObjectURL(file);
+      card.classList.add('has-img');
+      showToast(`Đã chọn ảnh ${label}`);
+      input.value = '';
+    });
+  }
+  bindPairPicker('groomCard', 'groomImg', 'chú rể');
+  bindPairPicker('brideCard', 'brideImg', 'cô dâu');
 
-  renderWishes();
-
-  const giftModal = document.getElementById('giftModal');
-  document.getElementById('openGiftBtn').addEventListener('click', () => giftModal.classList.add('open'));
-  document.getElementById('closeGiftBtn').addEventListener('click', () => giftModal.classList.remove('open'));
-  giftModal.addEventListener('click', (e) => {
-    if (e.target === giftModal) giftModal.classList.remove('open');
-  });
-
-  const targetTime = new Date('2026-12-20T10:00:00+07:00').getTime();
-  const cdDays = document.getElementById('cdDays');
-  const cdHours = document.getElementById('cdHours');
-  const cdMins = document.getElementById('cdMins');
-  const cdSecs = document.getElementById('cdSecs');
+  // Đếm ngược tới 19/12/2026 17:00
+  const targetDate = new Date('2026-12-19T17:00:00+07:00').getTime();
+  const elDays = document.getElementById('cdDays');
+  const elHours = document.getElementById('cdHours');
+  const elMins = document.getElementById('cdMins');
+  const elSecs = document.getElementById('cdSecs');
 
   function updateCountdown() {
-    const diff = Math.max(0, targetTime - Date.now());
+    const diff = targetDate - Date.now();
+    if (diff <= 0) {
+      if (elDays) elDays.textContent = '00';
+      if (elHours) elHours.textContent = '00';
+      if (elMins) elMins.textContent = '00';
+      if (elSecs) elSecs.textContent = '00';
+      return;
+    }
     const d = Math.floor(diff / 86400000);
     const h = Math.floor((diff % 86400000) / 3600000);
     const m = Math.floor((diff % 3600000) / 60000);
     const s = Math.floor((diff % 60000) / 1000);
-    cdDays.textContent = String(d).padStart(2, '0');
-    cdHours.textContent = String(h).padStart(2, '0');
-    cdMins.textContent = String(m).padStart(2, '0');
-    cdSecs.textContent = String(s).padStart(2, '0');
+    if (elDays) elDays.textContent = String(d).padStart(2, '0');
+    if (elHours) elHours.textContent = String(h).padStart(2, '0');
+    if (elMins) elMins.textContent = String(m).padStart(2, '0');
+    if (elSecs) elSecs.textContent = String(s).padStart(2, '0');
   }
-
   updateCountdown();
   setInterval(updateCountdown, 1000);
+
+  // RSVP & Lời chúc
+  const rsvpForm = document.getElementById('rsvpForm');
+  const wishesList = document.getElementById('wishesList');
+  if (rsvpForm && wishesList) {
+    rsvpForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('guestName').value.trim();
+      const attend = document.getElementById('guestAttend').value;
+      const wish = document.getElementById('guestWish').value.trim() || 'Chúc hai bạn trăm năm hạnh phúc!';
+      if (!name) return;
+
+      const card = document.createElement('div');
+      card.className = 'wish-card';
+      card.innerHTML = `<div class="wish-top"><span>${name}</span><span>${attend}</span></div><div>${wish}</div>`;
+      wishesList.prepend(card);
+      rsvpForm.reset();
+      showToast('Đã ghi nhận xác nhận & lời chúc');
+    });
+  }
+
+  // Modal quà mừng
+  const giftModal = document.getElementById('giftModal');
+  const openGiftBtn = document.getElementById('openGiftBtn');
+  const closeGiftBtn = document.getElementById('closeGiftBtn');
+  if (openGiftBtn && giftModal) {
+    openGiftBtn.addEventListener('click', () => giftModal.classList.add('open'));
+  }
+  if (closeGiftBtn && giftModal) {
+    closeGiftBtn.addEventListener('click', () => giftModal.classList.remove('open'));
+  }
+  if (giftModal) {
+    giftModal.addEventListener('click', (e) => {
+      if (e.target === giftModal) giftModal.classList.remove('open');
+    });
+  }
 })();
 </script>
 </body>
